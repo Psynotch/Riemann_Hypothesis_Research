@@ -42,6 +42,8 @@ The notebooks are arranged in chronological order. Each session builds on the me
 | 10 | `Session10_Extended_Turing_Verification.ipynb` | Extension of Turing verification to height 5,000 |
 | 11 | `Session11_Independent_Reproducibility_Audit.ipynb` | Precision comparisons and reproducibility audit |
 | 12 | `Session12_Height_10000_Verification.ipynb` | Extended verification up to height 10,000 |
+| 13 | `Session13_One_Sided_Criterion_and_Prime_Sum_Reconstruction.ipynb` | Reconstruction of Alpöge proof reduction layer & Landau criterion |
+| — | `Alpoege_Proof_Study_Guide.md` | Architectural guide to `lsernau/grh-lean` and proof pipeline |
 
 *Session numbering reflects the development history. A session number not listed here is not currently represented by a notebook in this navigation table.*
 
@@ -136,6 +138,20 @@ Reported results:
 | Failed Hardy Z checks | 0 |
 
 The session also exports a CSV certificate containing the zero-enclosure data.
+
+### Phase 5 — Investigating and reconstructing the Alpöge–Claude Lean proof
+
+**Study Guide — [`Alpoege_Proof_Study_Guide.md`](Alpoege_Proof_Study_Guide.md)**
+
+Maps the Lean 4 formalization in [`lsernau/grh-lean`](https://github.com/lsernau/grh-lean) (`grh/` and `grh-compact/`), its trust boundary (`Statements.lean`, `Main.lean`, and standard axioms), the four-layer pipeline from `star_inequality` and **Theorems A, B, C** down to `New.grh`, and a roadmap for independent reconstruction.
+
+**Session 13 — One-sided criterion and prime-sum reconstruction**
+
+Independently reconstructs and tests Layer 1 (`New/Reduction/`) in Python:
+- Verifies the inert-prime splitting law for $q_0 = 18{,}480$ ($d_0 = 9{,}239$) and small test parameters.
+- Computes $\lambda_{d,q}(n)$, $G_q(1)$ (to $\sim 10^{-14}$ via block Euler–Maclaurin), and $R_q(x) = O(x^{-1/2})$ up to $x = 500{,}000$ for $q \in \{1, 8\}$.
+- Numerically checks the Laplace transform identity for $R_q(e^v)$ and simulates Landau's one-sided oscillation contradiction.
+- Audits the algebraic cancellations inside `star_inequality` and `Data.primeRemainder_le`.
 
 ---
 
