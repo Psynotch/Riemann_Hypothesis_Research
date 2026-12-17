@@ -43,7 +43,13 @@ The notebooks are arranged in chronological order. Each session builds on the me
 | 11 | `Session11_Independent_Reproducibility_Audit.ipynb` | Precision comparisons and reproducibility audit |
 | 12 | `Session12_Height_10000_Verification.ipynb` | Extended verification up to height 10,000 |
 | 13 | `Session13_One_Sided_Criterion_and_Prime_Sum_Reconstruction.ipynb` | Reconstruction of Alpöge proof reduction layer & Landau criterion |
-| — | `Alpoege_Proof_Study_Guide.md` | Architectural guide to `lsernau/grh-lean` and proof pipeline |
+| 14 | `Session14_Gelfond_Schnirelman_and_Theta_Derivatives.ipynb` | Gelfond–Schnirelman mechanism, CM theta-derivative divisibility, and elementary-divisor loss |
+| 15 | `Session15_Twisted_Lattices_Seesaw_and_Determinants.ipynb` | `HeightLe` & `TwistedLattice`, Gram/Hadamard bounds, Kudla seesaw, and Theorem B spanning |
+| 16 | `Session16_Behrend_Sparse_Sets_and_Selmer_Congruences.ipynb` | Behrend `IsSparse` tower sets, anticyclotomic Selmer tilting, Ribet clearing, and `L`-value ratios |
+| — | [`Alpoege_Proof_Study_Guide.md`](Alpoege_Proof_Study_Guide.md) | Architectural guide to `lsernau/grh-lean` and proof pipeline |
+| — | [`docs/Alpoege_58_Step_and_Module_Map.md`](docs/Alpoege_58_Step_and_Module_Map.md) | Complete map of `grh/src/New/*` (306 files) & `Lib/*` (495 files), 15 steps, and 58-op audit |
+| — | [`docs/Theorem_ABC_Dependency_Map.md`](docs/Theorem_ABC_Dependency_Map.md) | Exact Lean signatures, core structures, and proof DAGs for Theorems A, B, C, and `star_inequality` |
+| — | [`docs/Sessions_01_to_12_Audit_Report.md`](docs/Sessions_01_to_12_Audit_Report.md) | Technical reproducibility, Colab badge, artifact, and independence audit of Sessions 01–12 |
 
 *Session numbering reflects the development history. A session number not listed here is not currently represented by a notebook in this navigation table.*
 
@@ -153,6 +159,32 @@ Independently reconstructs and tests Layer 1 (`New/Reduction/`) in Python:
 - Numerically checks the Laplace transform identity for $R_q(e^v)$ and simulates Landau's one-sided oscillation contradiction.
 - Audits the algebraic cancellations inside `star_inequality` and `Data.primeRemainder_le`.
 
+**Session 14 — Gelfond–Schnirelman mechanism and theta derivatives ([`Session14_Gelfond_Schnirelman_and_Theta_Derivatives.ipynb`](Session14_Gelfond_Schnirelman_and_Theta_Derivatives.ipynb))**
+
+Reconstructs Layer 2 (`New/Derivatives/` and `New/UpperBound/Divisibility/`) in Python:
+- Evaluates classical Gelfond–Schnirelman and Pritsker (`2005`) Chebyshev polynomial integrals in exact `Fraction` arithmetic (degrees 50 and 72) and isolates the product-formula cofactor barrier (`log |V| ≤ N log v₀ + log ‖P‖_∞`).
+- Computes CM curve $d = 7$ ($j = -3375$) formal-group congruences, $\zeta_8$ ($M = 8$) tight-frame $p$-adic valuations at inert primes $p \in \{3, 5, 13\}$ vs. split $p = 11$, and bivariate $(z_1, z_5)$ Schur-jet $3$-adic divisibility (`n₁ + n₅ = 24`) against `predictedDivisibility`.
+- Audits finite-tower prime-sum cancellations (`q₀ = 48, d = 23, a = 49,152`), `IsExceptional` elementary-divisor losses, and the $\sqrt{x}$ scale balance at $\log_{10} x = 30{,}000$.
+
+**Session 15 — Twisted lattices, seesaw identities, and determinants ([`Session15_Twisted_Lattices_Seesaw_and_Determinants.ipynb`](Session15_Twisted_Lattices_Seesaw_and_Determinants.ipynb))**
+
+Reconstructs `New/Reduction/Lattices/`, `New/UpperBound/Seesaw/`, `New/Spanning/`, and Theorem C determinant bounds in Python:
+- Tests `log_product_formula`, `HeightLe.nonneg_of_one`, and `TwistedLattice.covolume_add_index_nonneg` over $\mathbb{Q}(\sqrt{5})$ and $\mathbb{Q}(i)$.
+- Compares Hadamard and Fischer determinant upper bounds with product-formula lower bounds, demonstrates how a violated prime-sum remainder bound induces a product-formula violation, and checks the `star_inequality` error-margin ratio at $\log_{10} x = 30{,}000$.
+- Explicitly constructs $U(1, \mathbb{F}_4) \subset U(2, \mathbb{F}_4)$ 1-step and 2-step chain seesaw identities (`c_ss = 6.0`), together with a finite Weyl–Heisenberg Theorem B Poincaré second-moment spanning experiment (`d₀ = 23, |t| = 6`).
+
+**Session 16 — Behrend sparse sets and Selmer congruences ([`Session16_Behrend_Sparse_Sets_and_Selmer_Congruences.ipynb`](Session16_Behrend_Sparse_Sets_and_Selmer_Congruences.ipynb))**
+
+Reconstructs host construction (`New/Reduction/Data/Existence.lean`) and Theorem C congruence/twisting machinery (`New/Congruences/` and `New/OneLift/`) in Python:
+- Builds Behrend digit-sphere `Parameters.IsSparse` subsets (`q₀ = 18,480, d = 9,239, s = 66, l₀ = 2,187, #Φ_b = 648`), confirming zero 3-term progressions and zero forbidden relations vs. an arithmetic-progression baseline, and checks the asymptotic Behrend density bound (`IsLargeScale`).
+- Simulates anticyclotomic character twists modulo $49$ shrinking Smith-normal-form Selmer lengths, verifies the first-order $\mathrm{GL}_2(\mathbb{F}_{11})$ Ribet identity modulo $5$, checks exact `Fraction` `ClearsProjection` & `denominatorBudget` bounds, and verifies $\mathbb{Q}(i)$ Hecke $L$-value ratios `CriticalPair.ratio` across an order-5 `MFoldTwist` satisfying `HasSmallRatios`.
+
+**Architecture, dependency, and audit reports (`docs/`)**
+
+- **[`docs/Alpoege_58_Step_and_Module_Map.md`](docs/Alpoege_58_Step_and_Module_Map.md):** Maps all 306 `grh/src/New/*` modules (122,391 code lines) and 495 `grh/src/Lib/*` modules (177,492 code lines) to Rubinstein's 15-step outline (v1.5.15), Askianakis's 58-operation audit (`arXiv:2612.00887v1`), `grh/REFERENCES.md`, and classical infrastructure vs. novel recombination (including Theorem C before/after tools).
+- **[`docs/Theorem_ABC_Dependency_Map.md`](docs/Theorem_ABC_Dependency_Map.md):** Traces exact Lean 4 signatures, core structures (`Parameters`, `Data P`, `HeightLe`, `TwistedLattice`, `IsChainDatum`, `IsAuxiliaryForm`), and proof dependency DAGs for **Theorem A**, **Theorem B**, **Theorem C**, `star_inequality`, and `New.grh`.
+- **[`docs/Sessions_01_to_12_Audit_Report.md`](docs/Sessions_01_to_12_Audit_Report.md):** Static JSON/AST, Colab badge (`11/12` legacy URLs fixed), dependency-pinning, missing CSV/JSON artifact, execution-state (`4` critical issues documented), and implementation-independence audit of `Session1.ipynb`–`Session12_Height_10000_Verification.ipynb`.
+
 ---
 
 ## Technologies and mathematical methods
@@ -167,6 +199,8 @@ Independently reconstructs and tests Layer 1 (`New/Reduction/`) in Python:
 | Turing's method | Counting zeros up to a given height |
 | Argument principle | Contour-based zero counting |
 | mpmath | Selected numerical cross-checks |
+| NumPy / Python standard library (`fractions`, `math`) | Exact rational arithmetic, linear algebra, and finite-group simulations in Sessions 13–16 |
+| Lean 4 / `lsernau/grh-lean` reference analysis | Cross-checking proof architecture, theorem signatures, and formal module dependencies |
 
 ---
 
